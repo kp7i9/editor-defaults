@@ -44,6 +44,9 @@ check "py wrap hint" assert_contains "$py_out" "max_line_length = 100"
 md_out=$(./scripts/ec-render.sh md)
 check "md keeps trailing whitespace" assert_contains "$md_out" "trim_trailing_whitespace = false"
 
+yml_out=$(./scripts/ec-render.sh yml)
+check "yaml indents with two spaces" assert_contains "$yml_out" "indent_size = 2"
+
 ./scripts/ec-render.sh nope >/dev/null 2>&1
 render_status=$?
 check "unknown extension exits 3" [ "$render_status" -eq 3 ]
